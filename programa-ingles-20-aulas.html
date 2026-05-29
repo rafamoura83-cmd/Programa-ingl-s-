@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa de Inglês — 20 Aulas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c1: #f0a500; --c1l: #fff8e6;
+  --c2: #00c9a7; --c2l: #e6faf6;
+  --c3: #7c6bff; --c3l: #f0eeff;
+  --c4: #ff5e5e; --c4l: #fff0f0;
+  --dark: #1a1e2e; --mid: #3a3f55; --light: #f4f5fb;
+  --white: #ffffff; --border: #e4e6f0;
+  --text: #1a1e2e; --muted: #8890aa;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--light);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--dark);
+  padding: 40px 32px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(124,107,255,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 50%, rgba(0,201,167,0.1) 0%, transparent 60%);
+}
+header h1 {
+  font-size: 1.9rem; font-weight: 700; color: white;
+  letter-spacing: -0.5px; position: relative; margin-bottom: 8px;
+}
+header p { font-size: 0.95rem; color: #8899cc; position: relative; }
+
+/* MAIN */
+.main { max-width: 1140px; margin: 0 auto; padding: 32px 20px 60px; }
+
+/* PHASE BLOCK */
+.phase-block { margin-bottom: 44px; }
+.phase-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.phase-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  flex-shrink: 0;
+}
+.phase-title {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--muted);
+}
+.phase-name { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+
+/* CARDS GRID */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 20px 16px 16px;
+  border-top: 3px solid;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+  user-select: none;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.11);
+}
+.card:hover .card-arrow { opacity: 1; transform: translateX(0); }
+.card-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 8px; opacity: 0.65;
+}
+.card h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 5px; line-height: 1.35; }
+.card p { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+.card-arrow {
+  position: absolute; bottom: 14px; right: 14px;
+  font-size: 0.75rem; opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.18s, transform 0.18s;
+  color: var(--muted);
+}
+
+/* Phase colors */
+.p1 .card { border-color: var(--c1); } .p1 .card-num { color: var(--c1); }
+.p2 .card { border-color: var(--c2); } .p2 .card-num { color: var(--c2); }
+.p3 .card { border-color: var(--c3); } .p3 .card-num { color: var(--c3); }
+.p4 .card { border-color: var(--c4); } .p4 .card-num { color: var(--c4); }
+
+/* OVERLAY */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(20,22,38,0.6);
+  z-index: 100; backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+  align-items: center; justify-content: center;
+}
+.overlay.open { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* MODAL */
+.panel {
+  position: relative;
+  width: min(640px, 94vw);
+  max-height: 88vh;
+  background: var(--white);
+  z-index: 101;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  opacity: 0; transform: scale(0.95) translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+}
+.panel.open { opacity: 1; transform: scale(1) translateY(0); }
+
+.panel-header {
+  padding: 22px 24px 18px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.panel-header-left { flex: 1; }
+.panel-aula-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.panel-title { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.panel-subtitle { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+.panel-close {
+  background: var(--light); border: none; cursor: pointer;
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: var(--mid); flex-shrink: 0;
+  transition: background 0.15s;
+}
+.panel-close:hover { background: var(--border); }
+
+.panel-body { padding: 20px 24px 28px; overflow-y: auto; flex: 1; }
+
+/* SECTION */
+.section { margin-bottom: 20px; }
+.section-title {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--muted);
+  margin-bottom: 10px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.section ul { list-style: none; }
+.section ul li {
+  font-size: 0.88rem; line-height: 1.55;
+  padding: 3px 0 3px 14px;
+  position: relative; color: var(--text);
+}
+.section ul li::before {
+  content: '•'; position: absolute; left: 0;
+  color: var(--muted); font-size: 0.7rem; top: 5px;
+}
+.section ul li.example {
+  font-style: italic; color: #444466;
+  padding-left: 18px;
+}
+.section ul li.example::before { content: '→'; top: 3px; font-style: normal; }
+
+/* COLORED BOXES */
+.box {
+  border-radius: 10px; padding: 14px 16px;
+  margin-bottom: 12px;
+  border-left: 3px solid;
+}
+.box-title {
+  font-size: 0.82rem; font-weight: 700;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.box ul { list-style: none; }
+.box ul li {
+  font-size: 0.84rem; line-height: 1.5;
+  padding: 2px 0 2px 14px; position: relative;
+}
+.box ul li::before { content: '•'; position: absolute; left: 0; font-size: 0.65rem; top: 5px; }
+
+.box-orange { background: #fff8e6; border-color: #f0a500; }
+.box-orange .box-title { color: #b87800; }
+.box-green  { background: #e6faf6; border-color: #00c9a7; }
+.box-green .box-title  { color: #008c74; }
+.box-blue   { background: #f0eeff; border-color: #7c6bff; }
+.box-blue .box-title   { color: #5548cc; }
+
+/* LINKS */
+.link-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; padding: 3px 0;
+}
+.link-item a {
+  color: #4455dd; text-decoration: none;
+  border-bottom: 1px solid rgba(68,85,221,0.25);
+  transition: border-color 0.15s, color 0.15s;
+  word-break: break-all;
+}
+.link-item a:hover { color: #2233bb; border-color: #2233bb; }
+.link-icon { font-size: 0.8rem; flex-shrink: 0; }
+
+footer {
+  text-align: center; padding: 24px;
+  color: var(--muted); font-size: 0.78rem;
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Programa de Inglês Profissional</h1>
+  <p>20 aulas · 40 minutos cada · Inglês para metal mecânica e mercado externo</p>
+</header>
+
+<div class="main">
+
+  <div class="phase-block p1">
+    <div class="phase-header">
+      <div class="phase-dot" style="background:#f0a500"></div>
+      <div>
+        <div class="phase-title">Fase 1 · Aulas 01–05</div>
+        <div class="phase-name">Base Estrutural</div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card" onclick="openLesson(1)"><div class="card-num">Aula 01</div><h3>Anatomia da Frase</h3><p>Estrutura SVO e SVC — a base de tudo</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(2)"><div class="card-num">Aula 02</div><h3>Apresentação Pessoal e Profissional</h3><p>Falar sobre você, cargo e empresa</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(3)"><div class="card-num">Aula 03</div><h3>Simple Present</h3><p>Rotina e trabalho no dia a dia</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(4)"><div class="card-num">Aula 04</div><h3>Artigos, Substantivos e Adjetivos</h3><p>Frases descritivas com precisão</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(5)"><div class="card-num">Aula 05</div><h3>Perguntas</h3><p>WH Questions e Yes/No Questions</p><span class="card-arrow">→</span></div>
+    </div>
+  </div>
+
+  <div class="phase-block p2">
+    <div class="phase-header">
+      <div class="phase-dot" style="background:#00c9a7"></div>
+      <div>
+        <div class="phase-title">Fase 2 · Aulas 06–11</div>
+        <div class="phase-name">Tempos Verbais</div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card" onclick="openLesson(6)"><div class="card-num">Aula 06</div><h3>Present Continuous</h3><p>O que está acontecendo agora</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(7)"><div class="card-num">Aula 07</div><h3>Simple Past</h3><p>Relatar reuniões, pedidos, problemas</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(8)"><div class="card-num">Aula 08</div><h3>Present Perfect</h3><p>Experiência e resultados recentes</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(9)"><div class="card-num">Aula 09</div><h3>Futuro</h3><p>Will / Going to / Present Continuous</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(10)"><div class="card-num">Aula 10</div><h3>Modais</h3><p>Can, Could, Should, Must, Would</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(11)"><div class="card-num">Aula 11</div><h3>Revisão + Mini Teste Oral</h3><p>Consolidar Fases 1 e 2</p><span class="card-arrow">→</span></div>
+    </div>
+  </div>
+
+  <div class="phase-block p3">
+    <div class="phase-header">
+      <div class="phase-dot" style="background:#7c6bff"></div>
+      <div>
+        <div class="phase-title">Fase 3 · Aulas 12–16</div>
+        <div class="phase-name">Contextos Reais</div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card" onclick="openLesson(12)"><div class="card-num">Aula 12</div><h3>Receber Clientes Internacionais</h3><p>Acolher, apresentar e guiar</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(13)"><div class="card-num">Aula 13</div><h3>Negociação e Cotação</h3><p>Preços, prazos, condições comerciais</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(14)"><div class="card-num">Aula 14</div><h3>E-mails Profissionais</h3><p>Escrever com clareza e formalidade</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(15)"><div class="card-num">Aula 15</div><h3>Problemas e Soluções</h3><p>Reclamações, desculpas e resolução</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(16)"><div class="card-num">Aula 16</div><h3>Números, Datas e Specs Técnicas</h3><p>Comunicar dados com precisão</p><span class="card-arrow">→</span></div>
+    </div>
+  </div>
+
+  <div class="phase-block p4">
+    <div class="phase-header">
+      <div class="phase-dot" style="background:#ff5e5e"></div>
+      <div>
+        <div class="phase-title">Fase 4 · Aulas 17–20</div>
+        <div class="phase-name">Fluência Ativa</div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card" onclick="openLesson(17)"><div class="card-num">Aula 17</div><h3>Conectores</h3><p>Falar em parágrafos com coesão</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(18)"><div class="card-num">Aula 18</div><h3>Estratégias para Travar</h3><p>O que fazer quando a palavra não vem</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(19)"><div class="card-num">Aula 19</div><h3>Pitch da Empresa</h3><p>Apresentar em 2 min para qualquer cliente</p><span class="card-arrow">→</span></div>
+      <div class="card" onclick="openLesson(20)"><div class="card-num">Aula 20</div><h3>Simulação Completa</h3><p>Reunião com cliente estrangeiro</p><span class="card-arrow">→</span></div>
+    </div>
+  </div>
+
+</div>
+<footer>Programa de uso com professor particular · metal mecânica &amp; mercado externo</footer>
+
+<!-- OVERLAY & PANEL -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+<div class="panel" id="panel">
+  <div class="panel-header">
+    <div class="panel-header-left">
+      <div class="panel-aula-num" id="panel-num"></div>
+      <div class="panel-title" id="panel-title"></div>
+      <div class="panel-subtitle" id="panel-subtitle"></div>
+    </div>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+</div>
+</div>
+
+<script>
+const LESSONS = {
+  1: {
+    title: "Anatomia da Frase em Inglês",
+    subtitle: "Estrutura SVO e SVC — a base de tudo",
+    color: "#f0a500",
+    sections: [
+      { title: "Por que a estrutura importa?", items: [
+        { text: "Em inglês, a ordem das palavras é rígida. Mude a ordem e a frase perde o sentido.", ex: false },
+        { text: "Dois padrões cobrem 90% das frases do dia a dia.", ex: false },
+      ]},
+      { title: "SVO — Sujeito + Verbo + Objeto (ações)", items: [
+        { text: "I manage the production line. (Eu gerencio a linha de produção.)", ex: true },
+        { text: "We produce metal parts. (Nós produzimos peças metálicas.)", ex: true },
+        { text: "The client confirmed the order. (O cliente confirmou o pedido.)", ex: true },
+      ]},
+      { title: "SVC — Sujeito + Verbo de Ligação + Complemento (estados)", items: [
+        { text: "Verbos de ligação: be, seem, look, feel, become, get", ex: false },
+        { text: "I am the production coordinator. (Eu sou o coordenador.)", ex: true },
+        { text: "The deadline is tomorrow. (O prazo é amanhã.)", ex: true },
+        { text: "The quality looks good. (A qualidade parece boa.)", ex: true },
+      ]},
+    ],
+    pratica: ["Escrever 5 frases SVO sobre seu trabalho", "Escrever 5 frases SVC se apresentando"],
+    estudo: ["Leia suas frases em voz alta 3x", "Grave e ouça para checar a pronúncia", "Anote novas frases que ouvir em inglês"],
+    links: [
+      { label: "BBC Learning English — grammar basics", url: "https://www.bbc.co.uk/learningenglish" },
+      { label: "English Club — sentence structure", url: "https://www.englishclub.com/grammar/sentence.htm" },
+      { label: "Perfect English Grammar — word order", url: "https://www.perfect-english-grammar.com/word-order.html" },
+    ]
+  },
+  2: {
+    title: "Apresentação Pessoal e Profissional",
+    subtitle: "Falar sobre você, seu cargo e sua empresa",
+    color: "#f0a500",
+    sections: [
+      { title: "Apresentação básica", items: [
+        { text: "Hi, I'm [nome]. I'm the Production Coordinator at [empresa].", ex: true },
+        { text: "We manufacture metal parts for the food and agriculture industries.", ex: true },
+        { text: "We export to [país/região].", ex: true },
+      ]},
+      { title: "Vocabulário essencial", items: [
+        { text: "I work at / I work for — trabalho em / para", ex: false },
+        { text: "I'm responsible for — sou responsável por", ex: false },
+        { text: "Our main clients are — nossos principais clientes são", ex: false },
+        { text: "We specialize in — nos especializamos em", ex: false },
+      ]},
+      { title: "Expandindo a apresentação", items: [
+        { text: "We have been in the market for 20 years.", ex: true },
+        { text: "Our team has about 50 employees.", ex: true },
+        { text: "I oversee production, quality, and logistics.", ex: true },
+      ]},
+    ],
+    pratica: ["Escrever sua apresentação completa (8–10 frases)", "Praticar em voz alta com o professor"],
+    estudo: ["Memorize 5 frases de apresentação", "Ouça nativos se apresentando no YouTube", "Reescreva cada dia com palavras diferentes"],
+    links: [
+      { label: "LinkedIn English profiles for reference", url: "https://www.linkedin.com" },
+      { label: "How to introduce yourself professionally", url: "https://www.youtube.com/watch?v=J2JGiJNUsec" },
+      { label: "Business English Pod — introductions", url: "https://www.businessenglishpod.com" },
+    ]
+  },
+  3: {
+    title: "Simple Present — Rotina e Trabalho",
+    subtitle: "Descrever o que você faz no dia a dia",
+    color: "#f0a500",
+    sections: [
+      { title: "Estrutura", items: [
+        { text: "Affirmative: I work / He works (3ª pessoa: +s)", ex: false },
+        { text: "Negative: I don't work / He doesn't work", ex: false },
+        { text: "Question: Do you work? / Does he work?", ex: false },
+      ]},
+      { title: "Frases de rotina profissional", items: [
+        { text: "I arrive at the factory at 7 AM.", ex: true },
+        { text: "We hold a daily briefing every morning.", ex: true },
+        { text: "The machine runs 16 hours a day.", ex: true },
+        { text: "Our team produces about 500 parts per shift.", ex: true },
+      ]},
+      { title: "Frequência", items: [
+        { text: "always, usually, often, sometimes, rarely, never", ex: false },
+        { text: "We usually deliver on time.", ex: true },
+        { text: "I sometimes travel to visit clients.", ex: true },
+      ]},
+    ],
+    pratica: ["Descrever sua rotina profissional em 10 frases", "Incluir pelo menos 3 advérbios de frequência"],
+    estudo: ["Escreva 3 frases sobre sua rotina todo dia", "Pratique perguntas: What do you do? Where do you work?", "Use Duolingo 10 min/dia para reforço"],
+    links: [
+      { label: "Simple Present guide", url: "https://www.perfect-english-grammar.com/simple-present.html" },
+      { label: "Everyday English routines — ELLLO", url: "https://elllo.org" },
+      { label: "BBC — work vocabulary", url: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-vocabulary" },
+    ]
+  },
+  4: {
+    title: "Artigos, Substantivos e Adjetivos",
+    subtitle: "Construir frases descritivas com precisão",
+    color: "#f0a500",
+    sections: [
+      { title: "Artigos: a / an / the", items: [
+        { text: "a/an — para mencionar algo pela primeira vez ou genérico", ex: false },
+        { text: "the — para algo específico já mencionado ou único", ex: false },
+        { text: "We have a new machine. The machine arrived yesterday.", ex: true },
+        { text: "We produce an alloy with high resistance.", ex: true },
+      ]},
+      { title: "Adjetivos descritivos para indústria", items: [
+        { text: "heavy / light — pesado / leve", ex: false },
+        { text: "precise / accurate — preciso / exato", ex: false },
+        { text: "durable / resistant — durável / resistente", ex: false },
+        { text: "high-quality / low-cost — alta qualidade / baixo custo", ex: false },
+        { text: "We deliver high-quality, durable metal components.", ex: true },
+      ]},
+      { title: "Plural e contável vs. incontável", items: [
+        { text: "Contável: parts, machines, orders, clients", ex: false },
+        { text: "Incontável: steel, aluminum, quality, equipment", ex: false },
+        { text: "We use stainless steel. We have two machines.", ex: true },
+      ]},
+    ],
+    pratica: ["Descrever 3 produtos ou máquinas da empresa com adjetivos", "Criar frases com a / an / the corretamente"],
+    estudo: ["Estude 5 adjetivos técnicos por dia", "Escreva frases descrevendo objetos ao redor", "Leia catálogos de produtos em inglês"],
+    links: [
+      { label: "Adjectives guide — EF English", url: "https://www.ef.com/wwen/english-resources/english-grammar/adjectives/" },
+      { label: "Industrial vocabulary — manufacturingenglish.com", url: "https://manufacturingenglish.com" },
+      { label: "Cambridge Dictionary", url: "https://dictionary.cambridge.org" },
+    ]
+  },
+  5: {
+    title: "Perguntas — WH Questions e Yes/No",
+    subtitle: "Fazer e responder perguntas em contexto profissional",
+    color: "#f0a500",
+    sections: [
+      { title: "Yes/No Questions", items: [
+        { text: "Do you / Does he / Is it / Are they + verbo?", ex: false },
+        { text: "Do you have the drawings ready?", ex: true },
+        { text: "Is the order confirmed?", ex: true },
+        { text: "Are you the purchasing manager?", ex: true },
+      ]},
+      { title: "WH Questions", items: [
+        { text: "What — o quê / qual", ex: false },
+        { text: "Where — onde", ex: false },
+        { text: "When — quando", ex: false },
+        { text: "Who — quem", ex: false },
+        { text: "How — como / quanto", ex: false },
+        { text: "Why — por quê", ex: false },
+        { text: "What is your delivery time?", ex: true },
+        { text: "How many units do you need?", ex: true },
+        { text: "When can we schedule a visit?", ex: true },
+      ]},
+      { title: "Perguntas úteis no trabalho", items: [
+        { text: "What are your technical requirements?", ex: true },
+        { text: "How does this process work?", ex: true },
+        { text: "Who is responsible for quality control?", ex: true },
+      ]},
+    ],
+    pratica: ["Criar 10 perguntas que você faria a um cliente estrangeiro", "Praticar com o professor em formato de entrevista"],
+    estudo: ["Pratique 5 perguntas em voz alta todo dia", "Ouça entrevistas de negócios em inglês", "Anote perguntas que ouvir em reuniões/vídeos"],
+    links: [
+      { label: "WH Questions guide — English Club", url: "https://www.englishclub.com/grammar/questions-wh.htm" },
+      { label: "Business English Pod", url: "https://www.businessenglishpod.com" },
+      { label: "YouGlish — pronúncia de perguntas", url: "https://youglish.com" },
+    ]
+  },
+  6: {
+    title: "Present Continuous",
+    subtitle: "Falar sobre o que está acontecendo agora",
+    color: "#00c9a7",
+    sections: [
+      { title: "Estrutura: am/is/are + verb-ing", items: [
+        { text: "I am reviewing the production schedule.", ex: true },
+        { text: "We are testing the new equipment.", ex: true },
+        { text: "The client is waiting for the quotation.", ex: true },
+      ]},
+      { title: "Usos principais", items: [
+        { text: "Ações em progresso agora: The machine is running.", ex: false },
+        { text: "Mudanças em andamento: Production costs are increasing.", ex: false },
+        { text: "Planos futuros confirmados: We are visiting the client next week.", ex: false },
+      ]},
+      { title: "Palavras-chave", items: [
+        { text: "now, at the moment, currently, right now, this week, these days", ex: false },
+        { text: "We are currently upgrading our CNC machines.", ex: true },
+      ]},
+    ],
+    pratica: ["Descrever o que está acontecendo na empresa agora em 8 frases", "Incluir pelo menos 2 frases de plano futuro"],
+    estudo: ["Descreva 3 ações do seu dia com -ing toda manhã", "Observe vídeos e descreva o que as pessoas estão fazendo", "Estude verbos irregulares em -ing (lie→lying, run→running)"],
+    links: [
+      { label: "Present Continuous explained", url: "https://www.perfect-english-grammar.com/present-continuous.html" },
+      { label: "BBC Grammar guide", url: "https://www.bbc.co.uk/learningenglish" },
+      { label: "Listening practice — ELLLO", url: "https://elllo.org" },
+    ]
+  },
+  7: {
+    title: "Simple Past",
+    subtitle: "Relatar o que aconteceu — reuniões, pedidos, problemas",
+    color: "#00c9a7",
+    sections: [
+      { title: "Estrutura", items: [
+        { text: "Regular: worked, delivered, confirmed, produced", ex: false },
+        { text: "Irregular: made, sent, had, got, went, came, said", ex: false },
+        { text: "We delivered the order last Friday.", ex: true },
+        { text: "The client sent the technical drawings.", ex: true },
+        { text: "We had a problem with the supplier.", ex: true },
+      ]},
+      { title: "Negativa e pergunta", items: [
+        { text: "Negative: I didn't receive / We didn't deliver", ex: false },
+        { text: "Question: Did you receive? / Did we deliver on time?", ex: false },
+        { text: "Did the shipment arrive on schedule?", ex: true },
+        { text: "We didn't meet the deadline because of a raw material delay.", ex: true },
+      ]},
+      { title: "Palavras-chave de tempo", items: [
+        { text: "yesterday, last week/month/year, in 2023, ago, then, after that", ex: false },
+        { text: "Last month we closed a new contract with a Chinese client.", ex: true },
+      ]},
+    ],
+    pratica: ["Relatar um acontecimento real do trabalho em 10 frases (past)", "Incluir negativa e pelo menos 2 verbos irregulares"],
+    estudo: ["Escreva 3 frases em Simple Past sobre seu dia anterior", "Estude 5 verbos irregulares por dia", "Ouça reportagens de negócios e anote os verbos no passado"],
+    links: [
+      { label: "Irregular verbs list", url: "https://www.perfect-english-grammar.com/irregular-verbs.html" },
+      { label: "Simple Past guide — English Club", url: "https://www.englishclub.com/grammar/verbs-tense_sp.htm" },
+      { label: "Business English stories — BBC", url: "https://www.bbc.co.uk/learningenglish" },
+    ]
+  },
+  8: {
+    title: "Present Perfect",
+    subtitle: "Conectar o passado ao presente — experiência e resultados",
+    color: "#00c9a7",
+    sections: [
+      { title: "Estrutura: have/has + past participle", items: [
+        { text: "We have exported to 10 countries.", ex: true },
+        { text: "I have worked in manufacturing for 15 years.", ex: true },
+        { text: "The client has approved the samples.", ex: true },
+      ]},
+      { title: "Quando usar vs. Simple Past", items: [
+        { text: "Present Perfect: resultado importa agora, sem tempo específico", ex: false },
+        { text: "Simple Past: ação terminada em tempo específico", ex: false },
+        { text: "We have improved our process. (resultado atual)", ex: true },
+        { text: "We improved our process in 2022. (tempo específico)", ex: true },
+      ]},
+      { title: "Palavras-chave", items: [
+        { text: "already, yet, just, ever, never, recently, so far, since, for", ex: false },
+        { text: "We have already shipped the order.", ex: true },
+        { text: "Have you ever visited our factory?", ex: true },
+      ]},
+    ],
+    pratica: ["Descrever conquistas da empresa usando Present Perfect (8 frases)", "Criar 5 perguntas com ever / already / yet"],
+    estudo: ["Compare Present Perfect e Past Simple todo dia", "Leia e-mails de negócios em inglês e identifique os tempos", "Use Grammarly para checar seus textos"],
+    links: [
+      { label: "Present Perfect guide", url: "https://www.perfect-english-grammar.com/present-perfect.html" },
+      { label: "Business English Pod — perfect tense", url: "https://www.businessenglishpod.com" },
+      { label: "Grammarly blog", url: "https://www.grammarly.com/blog" },
+    ]
+  },
+  9: {
+    title: "Futuro — Will / Going to / Present Continuous",
+    subtitle: "Falar sobre planos, previsões e decisões",
+    color: "#00c9a7",
+    sections: [
+      { title: "Will — decisão espontânea / previsão", items: [
+        { text: "I'll send you the proposal by Friday.", ex: true },
+        { text: "I think prices will increase next year.", ex: true },
+        { text: "We'll have the samples ready soon.", ex: true },
+      ]},
+      { title: "Going to — plano já decidido", items: [
+        { text: "We are going to expand our production capacity.", ex: true },
+        { text: "I'm going to visit the client next month.", ex: true },
+      ]},
+      { title: "Present Continuous — compromisso agendado", items: [
+        { text: "We are meeting the supplier on Thursday.", ex: true },
+        { text: "I'm flying to São Paulo next week.", ex: true },
+      ]},
+      { title: "Resumo prático", items: [
+        { text: "Will: promessa, oferta, previsão, decisão no momento", ex: false },
+        { text: "Going to: plano com intenção já formada", ex: false },
+        { text: "Present Continuous: agenda confirmada", ex: false },
+      ]},
+    ],
+    pratica: ["Escrever 10 frases sobre planos profissionais usando os 3 futuros", "Simular uma conversa de follow-up com cliente"],
+    estudo: ["Estude as diferenças com exemplos reais seus", "Leia agendas de reuniões em inglês", "Pratique promessas: I'll... / We'll..."],
+    links: [
+      { label: "Future tenses — Perfect English Grammar", url: "https://www.perfect-english-grammar.com/future.html" },
+      { label: "Business future language — BEP", url: "https://www.businessenglishpod.com" },
+      { label: "EF English resources", url: "https://www.ef.com/wwen/english-resources/" },
+    ]
+  },
+  10: {
+    title: "Modais — Can, Could, Should, Must, Would",
+    subtitle: "Expressar capacidade, possibilidade e pedidos formais",
+    color: "#00c9a7",
+    sections: [
+      { title: "Can / Could — capacidade e pedidos", items: [
+        { text: "We can produce up to 2,000 parts per day.", ex: true },
+        { text: "Could you send the specifications, please?", ex: true },
+        { text: "Can we schedule a call for this week?", ex: true },
+      ]},
+      { title: "Should — recomendação", items: [
+        { text: "You should visit our factory to see the process.", ex: true },
+        { text: "We should discuss the payment terms in detail.", ex: true },
+      ]},
+      { title: "Must / Have to — obrigação", items: [
+        { text: "All parts must pass quality inspection.", ex: true },
+        { text: "We have to meet the ISO standard.", ex: true },
+      ]},
+      { title: "Would — formalidade e hipótese", items: [
+        { text: "Would you like to receive our catalog?", ex: true },
+        { text: "I would like to propose a partnership.", ex: true },
+        { text: "We would be happy to offer a discount for larger orders.", ex: true },
+      ]},
+    ],
+    pratica: ["Escrever 12 frases usando os 5 modais (ao menos 2 cada)", "Praticar pedidos formais e ofertas com o professor"],
+    estudo: ["Use 2 modais diferentes em situações reais por dia", "Pratique would you like / could you em e-mails", "Estude modais em contexto: businessenglishpod.com"],
+    links: [
+      { label: "Modal verbs guide — English Club", url: "https://www.englishclub.com/grammar/verbs-modal.htm" },
+      { label: "Modals for business — BEP", url: "https://www.businessenglishpod.com" },
+      { label: "Perfect English Grammar — modals", url: "https://www.perfect-english-grammar.com/modal-verbs.html" },
+    ]
+  },
+  11: {
+    title: "Revisão + Mini Teste Oral",
+    subtitle: "Consolidar Fases 1 e 2 — fluência básica verificada",
+    color: "#00c9a7",
+    sections: [
+      { title: "O que revisar", items: [
+        { text: "SVO / SVC — estrutura da frase", ex: false },
+        { text: "Simple Present, Continuous, Past, Perfect", ex: false },
+        { text: "Futuros: Will / Going to / Present Continuous", ex: false },
+        { text: "Modais: Can, Could, Should, Must, Would", ex: false },
+      ]},
+      { title: "Mini teste oral sugerido", items: [
+        { text: "1. Se apresente em inglês (2 min)", ex: false },
+        { text: "2. Descreva sua rotina de trabalho", ex: false },
+        { text: "3. Fale sobre um projeto recente (passado)", ex: false },
+        { text: "4. Descreva um plano futuro da empresa", ex: false },
+        { text: "5. Faça um pedido formal usando modal", ex: false },
+      ]},
+      { title: "Como se preparar", items: [
+        { text: "Revise suas frases escritas das aulas 1–10", ex: true },
+        { text: "Grave-se falando 2 min sobre cada tema", ex: true },
+        { text: "Anote as palavras que travam", ex: true },
+      ]},
+    ],
+    pratica: ["Fazer o mini teste oral completo com o professor", "Gravar-se antes para auto-avaliação"],
+    estudo: ["Releia todos os exercícios das aulas 1–10", "Fale 5 min em inglês por dia esta semana", "Anote suas dificuldades para focar nas próximas fases"],
+    links: [
+      { label: "British Council — self-study", url: "https://learnenglish.britishcouncil.org" },
+      { label: "ELLLO — free listening", url: "https://elllo.org" },
+      { label: "Grammarly checker", url: "https://www.grammarly.com" },
+    ]
+  },
+  12: {
+    title: "Receber Clientes e Visitantes Internacionais",
+    subtitle: "Acolher, apresentar e guiar em inglês",
+    color: "#7c6bff",
+    sections: [
+      { title: "Chegada e boas-vindas", items: [
+        { text: "Welcome to [empresa]! How was your trip?", ex: true },
+        { text: "It's great to have you here. Did you find us easily?", ex: true },
+        { text: "Please, help yourself to coffee or water.", ex: true },
+      ]},
+      { title: "Tour pela fábrica", items: [
+        { text: "Let me show you around our facility.", ex: true },
+        { text: "This is our production floor. We have 3 shifts here.", ex: true },
+        { text: "This machine can produce 500 parts per hour.", ex: true },
+        { text: "Over here, we have the quality control area.", ex: true },
+      ]},
+      { title: "Apresentando a empresa", items: [
+        { text: "We have been in the market for 20 years.", ex: true },
+        { text: "We specialize in precision metal components.", ex: true },
+        { text: "Our main clients are in the food processing and agribusiness sectors.", ex: true },
+        { text: "We are certified by [norma/certificação].", ex: true },
+      ]},
+      { title: "Encerrando a visita", items: [
+        { text: "Thank you so much for visiting us.", ex: true },
+        { text: "I hope you found it useful.", ex: true },
+        { text: "We look forward to working with you.", ex: true },
+      ]},
+    ],
+    pratica: ["Simular uma visita de cliente estrangeiro com o professor", "Criar um roteiro de tour de 10 frases pela sua fábrica"],
+    estudo: ["Memorize 3 frases de boas-vindas", "Pratique o tour em voz alta caminhando pela fábrica", "Assista vídeos de factory tours em inglês no YouTube"],
+    links: [
+      { label: "Factory tour vocabulary — YouTube", url: "https://www.youtube.com/results?search_query=factory+tour+English" },
+      { label: "Business hospitality phrases — BEP", url: "https://www.businessenglishpod.com" },
+      { label: "English for meetings — BBC", url: "https://www.bbc.co.uk/learningenglish" },
+    ]
+  },
+  13: {
+    title: "Negociação e Cotação",
+    subtitle: "Discutir preços, prazos e condições comerciais",
+    color: "#7c6bff",
+    sections: [
+      { title: "Apresentando uma proposta", items: [
+        { text: "Based on your requirements, our price is USD X per unit.", ex: true },
+        { text: "The lead time is approximately 30 days from order confirmation.", ex: true },
+        { text: "Our payment terms are 30% upfront and 70% on delivery.", ex: true },
+      ]},
+      { title: "Negociando", items: [
+        { text: "Could you consider a lower price for a larger volume?", ex: true },
+        { text: "Would it be possible to reduce the lead time?", ex: true },
+        { text: "We'd be willing to discuss the payment conditions.", ex: true },
+        { text: "That price is a bit high for our budget. Can we work on it?", ex: true },
+      ]},
+      { title: "Fechando e comprometendo", items: [
+        { text: "If you confirm the order today, we can guarantee delivery by [data].", ex: true },
+        { text: "We can offer a 5% discount for orders above 1,000 units.", ex: true },
+        { text: "Let me check with my team and get back to you.", ex: true },
+      ]},
+      { title: "Vocabulário-chave", items: [
+        { text: "quote / quotation — cotação", ex: false },
+        { text: "lead time — prazo de entrega", ex: false },
+        { text: "bulk order / volume — pedido grande / volume", ex: false },
+        { text: "deposit / balance — sinal / saldo", ex: false },
+      ]},
+    ],
+    pratica: ["Redigir uma cotação em inglês baseada em produto real", "Simular uma negociação de preço com o professor"],
+    estudo: ["Estude 5 termos comerciais por dia", "Leia cotações reais de fornecedores em inglês", "Pratique: Could you / Would you / We'd be willing to"],
+    links: [
+      { label: "Negotiation English — BEP", url: "https://www.businessenglishpod.com/tag/negotiation/" },
+      { label: "Commercial vocabulary — EF English", url: "https://www.ef.com/wwen/english-resources/business-english/" },
+      { label: "Incoterms glossary — ICC", url: "https://iccwbo.org/resources-for-business/incoterms-rules/" },
+    ]
+  },
+  14: {
+    title: "E-mails Profissionais",
+    subtitle: "Escrever e-mails claros, formais e eficazes",
+    color: "#7c6bff",
+    sections: [
+      { title: "Estrutura de um e-mail profissional", items: [
+        { text: "Subject: claro e específico", ex: false },
+        { text: "Opening: Dear Mr./Ms. [sobrenome] / Hi [nome] (menos formal)", ex: false },
+        { text: "Body: 1 assunto por parágrafo", ex: false },
+        { text: "Closing: Best regards / Kind regards / Sincerely", ex: false },
+      ]},
+      { title: "Frases de abertura", items: [
+        { text: "I hope this email finds you well.", ex: true },
+        { text: "I am writing to follow up on our recent conversation.", ex: true },
+        { text: "Thank you for your interest in our products.", ex: true },
+      ]},
+      { title: "Frases de corpo", items: [
+        { text: "Please find attached our updated quotation.", ex: true },
+        { text: "We would like to confirm the delivery date of [data].", ex: true },
+        { text: "Could you please provide the technical specifications?", ex: true },
+        { text: "We regret to inform you that there will be a delay.", ex: true },
+      ]},
+      { title: "Frases de encerramento", items: [
+        { text: "Please don't hesitate to contact me if you have any questions.", ex: true },
+        { text: "I look forward to hearing from you.", ex: true },
+        { text: "We appreciate your continued partnership.", ex: true },
+      ]},
+    ],
+    pratica: ["Escrever 3 e-mails: pedido de cotação, follow-up, confirmação de entrega", "O professor revisa gramática e tom"],
+    estudo: ["Escreva 1 e-mail em inglês por dia (curto)", "Leia e-mails de fornecedores/clientes estrangeiros com atenção", "Use Grammarly para checar seus drafts"],
+    links: [
+      { label: "Email writing guide — BEP", url: "https://www.businessenglishpod.com/tag/email/" },
+      { label: "Professional email phrases — EF English", url: "https://www.ef.com/wwen/english-resources/business-english/emails/" },
+      { label: "Grammarly", url: "https://www.grammarly.com" },
+    ]
+  },
+  15: {
+    title: "Problemas, Reclamações e Soluções",
+    subtitle: "Comunicar e resolver situações difíceis em inglês",
+    color: "#7c6bff",
+    sections: [
+      { title: "Reportando um problema", items: [
+        { text: "I'm afraid we have an issue with the latest shipment.", ex: true },
+        { text: "We received the parts, but some of them are damaged.", ex: true },
+        { text: "There seems to be a discrepancy in the dimensions.", ex: true },
+      ]},
+      { title: "Pedindo desculpas e assumindo", items: [
+        { text: "We sincerely apologize for the inconvenience.", ex: true },
+        { text: "This was our mistake, and we will correct it immediately.", ex: true },
+        { text: "I understand your frustration, and I take full responsibility.", ex: true },
+      ]},
+      { title: "Propondo soluções", items: [
+        { text: "We will replace the defective parts at no additional cost.", ex: true },
+        { text: "We can offer a credit note for the affected items.", ex: true },
+        { text: "We will ship the correct order within 5 business days.", ex: true },
+        { text: "To prevent this in the future, we are implementing a new QC check.", ex: true },
+      ]},
+      { title: "Linguagem diplomática", items: [
+        { text: "I'm afraid... / Unfortunately... / Regrettably...", ex: false },
+        { text: "We are looking into this matter urgently.", ex: true },
+        { text: "Thank you for bringing this to our attention.", ex: true },
+      ]},
+    ],
+    pratica: ["Simular reclamação de cliente e resposta com o professor", "Escrever um e-mail de resolução de problema real"],
+    estudo: ["Pratique frases de desculpa em voz alta", "Estude como empresas respondem reclamações em inglês", "Anote frases diplomáticas para usar em situações reais"],
+    links: [
+      { label: "Handling complaints — BEP", url: "https://www.businessenglishpod.com/tag/complaints/" },
+      { label: "Professional apology phrases — EF English", url: "https://www.ef.com/wwen/english-resources/business-english/" },
+      { label: "Diplomatic language — BBC", url: "https://www.bbc.co.uk/learningenglish" },
+    ]
+  },
+  16: {
+    title: "Números, Datas, Medidas e Specs Técnicas",
+    subtitle: "Comunicar dados com precisão em inglês",
+    color: "#7c6bff",
+    sections: [
+      { title: "Números e quantidades", items: [
+        { text: "We produce 2,500 (two thousand five hundred) units per month.", ex: true },
+        { text: "The tolerance is 0.05 mm (zero point zero five millimeters).", ex: true },
+        { text: "Our factory covers 8,000 m² (eight thousand square meters).", ex: true },
+      ]},
+      { title: "Datas e prazos", items: [
+        { text: "The deadline is March 15th (March fifteenth).", ex: true },
+        { text: "We need delivery by Q2 (second quarter).", ex: true },
+        { text: "Lead time: 4 to 6 weeks from order placement.", ex: true },
+      ]},
+      { title: "Especificações técnicas", items: [
+        { text: "tensile strength — resistência à tração", ex: false },
+        { text: "hardness — dureza", ex: false },
+        { text: "surface finish — acabamento superficial", ex: false },
+        { text: "tolerance — tolerância", ex: false },
+        { text: "wall thickness — espessura de parede", ex: false },
+        { text: "The part requires a surface finish of Ra 1.6.", ex: true },
+      ]},
+      { title: "Unidades de medida", items: [
+        { text: "Metric: mm, cm, m, kg, g, L, MPa, N", ex: false },
+        { text: "Imperial (clientes EUA): inch, pound, gallon, PSI", ex: false },
+        { text: "The shaft diameter is 25 mm (0.98 inches).", ex: true },
+      ]},
+    ],
+    pratica: ["Escrever as especificações técnicas de 2 produtos em inglês", "Praticar leitura de números e medidas em voz alta"],
+    estudo: ["Leia datasheets e catálogos técnicos em inglês", "Pratique ditar números para o professor", "Estude as unidades imperiais mais comuns para EUA"],
+    links: [
+      { label: "Technical English vocabulary — manufacturingenglish.com", url: "https://manufacturingenglish.com" },
+      { label: "Engineering units — Engineering Toolbox", url: "https://www.engineeringtoolbox.com" },
+      { label: "Numbers and dates — English Club", url: "https://www.englishclub.com/grammar/numbers.htm" },
+    ]
+  },
+  17: {
+    title: "Conectores — Falar em Parágrafos",
+    subtitle: "Encadear ideias e falar com coesão",
+    color: "#ff5e5e",
+    sections: [
+      { title: "Conectores de adição", items: [
+        { text: "and, also, in addition, furthermore, moreover, besides", ex: false },
+        { text: "We produce metal parts, and we also offer assembly services.", ex: true },
+        { text: "Furthermore, we have ISO 9001 certification.", ex: true },
+      ]},
+      { title: "Conectores de contraste", items: [
+        { text: "but, however, although, even though, on the other hand, despite", ex: false },
+        { text: "The price is competitive. However, the lead time is longer.", ex: true },
+        { text: "Although we are a mid-sized company, we work with major brands.", ex: true },
+      ]},
+      { title: "Conectores de causa/consequência", items: [
+        { text: "because, so, therefore, as a result, due to, that's why", ex: false },
+        { text: "We invest in automation. As a result, our quality is consistent.", ex: true },
+        { text: "Due to high demand, lead times have increased.", ex: true },
+      ]},
+      { title: "Conectores de sequência", items: [
+        { text: "first, then, after that, next, finally, lastly", ex: false },
+        { text: "First, we receive the drawings. Then, we set up the machine. Finally, we inspect the parts.", ex: true },
+      ]},
+    ],
+    pratica: ["Reescrever 5 frases curtas anteriores conectando-as com conectores", "Fazer um parágrafo de 8 frases sobre a empresa"],
+    estudo: ["Use 2 conectores diferentes por dia em frases reais", "Releia suas redações anteriores e adicione conectores", "Ouça podcasts de negócios e anote os conectores usados"],
+    links: [
+      { label: "Linking words guide — English Club", url: "https://www.englishclub.com/writing/linkers.htm" },
+      { label: "Cohesion in English — BBC", url: "https://www.bbc.co.uk/learningenglish" },
+      { label: "Business writing with connectors — BEP", url: "https://www.businessenglishpod.com" },
+    ]
+  },
+  18: {
+    title: "Estratégias para Quando Travar",
+    subtitle: "O que fazer quando a palavra não vem — e seguir em frente",
+    color: "#ff5e5e",
+    sections: [
+      { title: "Por que travamos?", items: [
+        { text: "Buscamos a palavra perfeita — e paramos enquanto a memória procura", ex: false },
+        { text: "Solução: use palavras mais simples e continue falando", ex: false },
+        { text: "Em vez de 'procurement', diga 'buying process'", ex: true },
+        { text: "Em vez de 'specification', diga 'technical details'", ex: true },
+      ]},
+      { title: "Frases para ganhar tempo", items: [
+        { text: "What I mean is... / What I'm trying to say is...", ex: true },
+        { text: "Let me think for a second...", ex: true },
+        { text: "How can I put this... / In other words...", ex: true },
+        { text: "Sorry, I meant to say...", ex: true },
+      ]},
+      { title: "Estratégia de paráfrase", items: [
+        { text: "I don't know the exact word, but it's a machine that cuts metal precisely.", ex: true },
+        { text: "It's similar to a contract, but more informal.", ex: true },
+        { text: "It's the person responsible for buying materials.", ex: true },
+      ]},
+      { title: "Estratégia de confirmação", items: [
+        { text: "Sorry, could you repeat that?", ex: true },
+        { text: "Did you mean...?", ex: true },
+        { text: "Just to confirm, you're saying that...?", ex: true },
+      ]},
+    ],
+    pratica: ["Praticar travadas intencionais com o professor e usar as estratégias", "Criar 5 paráfrases de palavras técnicas complexas"],
+    estudo: ["Pratique falar sem parar por 2 min sobre qualquer tema", "Quando travar, respire e use 'What I mean is'", "Grave-se e ouça onde trava — foque nesses pontos"],
+    links: [
+      { label: "Fluency strategies — Speak Confident English", url: "https://www.speakconfidentenglish.com" },
+      { label: "How to keep talking — YouTube", url: "https://www.youtube.com/results?search_query=english+fluency+strategies" },
+      { label: "Paraphrase practice — English Club", url: "https://www.englishclub.com" },
+    ]
+  },
+  19: {
+    title: "Pitch Estruturado da Empresa",
+    subtitle: "Apresentar sua empresa em 2 minutos para qualquer cliente",
+    color: "#ff5e5e",
+    sections: [
+      { title: "Estrutura do pitch (2 min)", items: [
+        { text: "1. Quem somos (15 seg): nome, setor, localização", ex: false },
+        { text: "2. O que fazemos (30 seg): produto, processo, capacidade", ex: false },
+        { text: "3. Para quem (15 seg): segmentos e mercados", ex: false },
+        { text: "4. Diferenciais (30 seg): qualidade, certificações, experiência", ex: false },
+        { text: "5. Call to action (15 seg): próximo passo proposto", ex: false },
+      ]},
+      { title: "Exemplo de pitch", items: [
+        { text: "[Empresa] is a metal component manufacturer based in [cidade], Brazil.", ex: true },
+        { text: "We specialize in precision parts for the food processing and agribusiness industries.", ex: true },
+        { text: "Our factory runs 24/7 and produces over 50,000 parts per month.", ex: true },
+        { text: "We are ISO-certified and have been exporting for 10 years.", ex: true },
+        { text: "I'd love to show you what we can do for your operation.", ex: true },
+      ]},
+      { title: "Dicas de entrega", items: [
+        { text: "Fale devagar e claro", ex: false },
+        { text: "Faça pausas entre cada bloco", ex: false },
+        { text: "Mantenha contato visual", ex: false },
+        { text: "Sorria — confiança passa pela postura", ex: false },
+      ]},
+    ],
+    pratica: ["Escrever e memorizar o pitch completo da empresa", "Apresentar para o professor e receber feedback"],
+    estudo: ["Grave seu pitch e ouça 3x", "Apresente para 1 pessoa diferente por dia", "Refine com base no feedback"],
+    links: [
+      { label: "Elevator pitch tips — BEP", url: "https://www.businessenglishpod.com" },
+      { label: "How to pitch your company — YouTube", url: "https://www.youtube.com/results?search_query=company+pitch+English" },
+      { label: "Presentation English — BBC", url: "https://www.bbc.co.uk/learningenglish" },
+    ]
+  },
+  20: {
+    title: "Simulação Completa de Reunião com Cliente Estrangeiro",
+    subtitle: "Integrar tudo — a prova final do programa",
+    color: "#ff5e5e",
+    sections: [
+      { title: "Agenda da reunião simulada", items: [
+        { text: "1. Boas-vindas e apresentação pessoal (5 min)", ex: false },
+        { text: "2. Apresentação da empresa — pitch (3 min)", ex: false },
+        { text: "3. Entender as necessidades do cliente (perguntas — 5 min)", ex: false },
+        { text: "4. Apresentar proposta técnica e comercial (5 min)", ex: false },
+        { text: "5. Negociação — preço, prazo, condições (5 min)", ex: false },
+        { text: "6. Lidar com uma objeção ou problema (3 min)", ex: false },
+        { text: "7. Próximos passos e encerramento (4 min)", ex: false },
+      ]},
+      { title: "Como o professor avalia", items: [
+        { text: "Clareza e estrutura das frases", ex: false },
+        { text: "Uso correto dos tempos verbais", ex: false },
+        { text: "Vocabulário técnico e comercial", ex: false },
+        { text: "Capacidade de manter a conversa", ex: false },
+        { text: "Uso de estratégias quando travar", ex: false },
+      ]},
+      { title: "Você chegou até aqui!", items: [
+        { text: "Neste momento você já domina a base de inglês profissional", ex: true },
+        { text: "Você consegue se apresentar, negociar e resolver problemas", ex: true },
+        { text: "O próximo passo: praticar com nativos e clientes reais", ex: true },
+        { text: "Sugestão: aulas 21–30 para nível avançado", ex: true },
+      ]},
+    ],
+    pratica: ["Realizar a simulação completa de 30 min sem interrupção", "Gravar para assistir depois com o professor"],
+    estudo: ["Revise todo o material do programa esta semana", "Leia pelo menos 1 e-mail em inglês por dia", "Mantenha o hábito: 15 min de inglês todo dia"],
+    links: [
+      { label: "Business meetings in English — BEP", url: "https://www.businessenglishpod.com" },
+      { label: "Simulation practice — BBC Learning English", url: "https://www.bbc.co.uk/learningenglish" },
+      { label: "EF SET — free English level test", url: "https://www.efset.org" },
+    ]
+  },
+};
+
+function openLesson(num) {
+  const l = LESSONS[num];
+  if (!l) return;
+  document.getElementById('panel-num').textContent = `Aula ${String(num).padStart(2,'0')}`;
+  document.getElementById('panel-num').style.color = l.color;
+  document.getElementById('panel-title').textContent = l.title;
+  document.getElementById('panel-subtitle').textContent = l.subtitle;
+
+  let html = '';
+  l.sections.forEach(sec => {
+    html += `<div class="section"><div class="section-title">${sec.title}</div><ul>`;
+    sec.items.forEach(item => {
+      html += `<li class="${item.ex ? 'example' : ''}">${item.text}</li>`;
+    });
+    html += '</ul></div>';
+  });
+
+  html += `<div class="box box-orange"><div class="box-title">🎯 Prática da Aula</div><ul>`;
+  l.pratica.forEach(p => { html += `<li>${p}</li>`; });
+  html += '</ul></div>';
+
+  html += `<div class="box box-green"><div class="box-title">📅 Estudo Diário (10–15 min)</div><ul>`;
+  l.estudo.forEach(e => { html += `<li>${e}</li>`; });
+  html += '</ul></div>';
+
+  html += `<div class="box box-blue"><div class="box-title">🔗 Aprofundamento</div>`;
+  l.links.forEach(lk => {
+    html += `<div class="link-item"><span class="link-icon">→</span><a href="${lk.url}" target="_blank" rel="noopener">${lk.label}</a></div>`;
+  });
+  html += '</div>';
+
+  document.getElementById('panel-body').innerHTML = html;
+  document.getElementById('panel').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePanel() {
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('overlay')) closePanel();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+</script>
+</body>
+</html>
